@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cl5jgmkkfnkyd"
+path="res://.godot/imported/Naktigonis - To Sleep, Dreaming (Contour 3) (SPOTISAVER).mp3-b76fb4e675a3e9ef2193ecf20e0b9773.mp3str"
+
+[deps]
+
+source_file="res://music/Naktigonis - To Sleep, Dreaming (Contour 3) (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Naktigonis - To Sleep, Dreaming (Contour 3) (SPOTISAVER).mp3-b76fb4e675a3e9ef2193ecf20e0b9773.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

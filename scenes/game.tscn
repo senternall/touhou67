@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://yicge48108e0"]
+
+[ext_resource type="PackedScene" uid="uid://155xx7s6y6ta" path="res://scenes/main.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://xohxdbp77fx5" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="AudioStream" uid="uid://bxd0cx2tpxy75" path="res://music/Gurodolly - Estrogen Overdose (SPOTISAVER).mp3" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://ctjdbee3jpekv" path="res://images/cirno.png" id="4_iywne"]
+[ext_resource type="Texture2D" uid="uid://cdwsv8e5i4ghn" path="res://images/reimu.png" id="5_p57ef"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plr84"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dwri"]
+bg_color = Color(0.09803922, 0.39215687, 0.09803922, 1)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_plr84"]
+
+[node name="Game" type="Control" unique_id=2004311362]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqjtg")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1736946245]
+stream = ExtResource("2_lnu2h")
+volume_db = -35.0
+autoplay = true
+parameters/looping = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1234897258]
+layout_mode = 0
+offset_left = 411.0
+offset_right = 451.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1714131017]
+handle_input_locally = false
+size = Vector2i(600, 800)
+render_target_update_mode = 4
+
+[node name="Main" parent="SubViewportContainer/SubViewport" unique_id=1395637316 instance=ExtResource("1_uwrxv")]
+
+[node name="LivesLabel" type="Label" parent="." unique_id=849107887]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 375.0
+offset_right = 1402.0
+offset_bottom = 512.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 100
+text = "Lives: 5"
+
+[node name="BossBar" type="ProgressBar" parent="." unique_id=457309676]
+layout_mode = 0
+offset_left = 15.5
+offset_top = 400.0
+offset_right = 395.5
+offset_bottom = 500.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_styles/background = SubResource("StyleBoxFlat_plr84")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2dwri")
+max_value = 250.0
+value = 250.0
+show_percentage = false
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=407834085]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+layout_mode = 0
+offset_right = 411.0
+offset_bottom = 800.0
+texture = SubResource("CanvasTexture_plr84")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1015277747]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+layout_mode = 0
+offset_left = 1022.0
+offset_right = 1433.0
+offset_bottom = 800.0
+texture = SubResource("CanvasTexture_plr84")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=745345102]
+z_index = -1
+layout_mode = 0
+offset_left = 1047.0
+offset_top = 143.0
+offset_right = 1490.0
+offset_bottom = 835.0
+texture = ExtResource("4_iywne")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=748866461]
+z_index = -1
+layout_mode = 0
+offset_top = 67.0
+offset_right = 420.0
+offset_bottom = 798.0
+texture = ExtResource("5_p57ef")

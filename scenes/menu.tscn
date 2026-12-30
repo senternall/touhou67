@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bbvbfgsytow76"]
+
+[ext_resource type="Script" uid="uid://cs0oxlmelouhv" path="res://scripts/play.gd" id="1_yqeox"]
+[ext_resource type="Script" uid="uid://detdn8li5uej3" path="res://scripts/quit.gd" id="2_vjb58"]
+[ext_resource type="AudioStream" uid="uid://cl5jgmkkfnkyd" path="res://music/Naktigonis - To Sleep, Dreaming (Contour 3) (SPOTISAVER).mp3" id="3_con2f"]
+[ext_resource type="Texture2D" uid="uid://ctjdbee3jpekv" path="res://images/cirno.png" id="4_4ytvr"]
+[ext_resource type="Texture2D" uid="uid://cdwsv8e5i4ghn" path="res://images/reimu.png" id="5_g3eks"]
+
+[sub_resource type="Theme" id="Theme_con2f"]
+default_font_size = 64
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_v86rl"]
+
+[node name="Control" type="Control" unique_id=1413631269]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_con2f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=261783326]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = -46.5
+offset_right = 57.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=47438763]
+layout_mode = 2
+text = "touhou 67 💀🔥"
+
+[node name="play" type="Button" parent="VBoxContainer" unique_id=519578802]
+layout_mode = 2
+text = "PLAY"
+script = ExtResource("1_yqeox")
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=991989711]
+layout_mode = 2
+text = "QUIT"
+script = ExtResource("2_vjb58")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1724821048]
+stream = ExtResource("3_con2f")
+volume_db = -35.0
+autoplay = true
+parameters/looping = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=468445355]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+layout_mode = 0
+offset_right = 411.0
+offset_bottom = 800.0
+texture = SubResource("CanvasTexture_v86rl")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=444803908]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+layout_mode = 0
+offset_left = 1022.0
+offset_right = 1433.0
+offset_bottom = 800.0
+texture = SubResource("CanvasTexture_v86rl")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=2061427611]
+z_index = -1
+layout_mode = 0
+offset_left = 1047.0
+offset_top = 143.0
+offset_right = 1490.0
+offset_bottom = 835.0
+texture = ExtResource("4_4ytvr")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=365963499]
+z_index = -1
+layout_mode = 0
+offset_top = 67.0
+offset_right = 420.0
+offset_bottom = 798.0
+texture = ExtResource("5_g3eks")
+
+[connection signal="button_up" from="VBoxContainer/play" to="VBoxContainer/play" method="_on_button_up"]
+[connection signal="button_up" from="VBoxContainer/quit" to="VBoxContainer/quit" method="_on_button_up"]

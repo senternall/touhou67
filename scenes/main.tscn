@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://155xx7s6y6ta"]
+
+[ext_resource type="Script" uid="uid://cwqmrrjai1glx" path="res://scripts/player.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://bx3nhxx3pd8wi" path="res://scripts/enemy.gd" id="3_sugp2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0.16924527, 0.16924533, 0.16924518, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
+bg_color = Color(0.19607843, 0.5882353, 0.19607843, 1)
+
+[node name="Main" type="Node2D" unique_id=1395637316]
+
+[node name="Player" type="Node2D" parent="." unique_id=1404975607 groups=["player"]]
+position = Vector2(300, 700)
+script = ExtResource("1_o5qli")
+
+[node name="Enemy" type="Node2D" parent="." unique_id=455649804 groups=["enemy"]]
+position = Vector2(300, 100)
+script = ExtResource("3_sugp2")
+
+[node name="ProgressBar" type="ProgressBar" parent="Enemy" unique_id=2097794158]
+visible = false
+z_index = 10
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = -50.0
+theme_override_styles/background = SubResource("StyleBoxFlat_sugp2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0wfyh")
+max_value = 250.0
+step = 1.0
+value = 250.0
+rounded = true
+metadata/_edit_use_anchors_ = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=369057079]
+
+[node name="PlayerHealth" type="ProgressBar" parent="HUD" unique_id=456003703]
+visible = false
+z_index = 10
+offset_left = 100.0
+offset_top = 740.0
+offset_right = 500.0
+offset_bottom = 790.0
+theme_override_styles/background = SubResource("StyleBoxFlat_sugp2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0wfyh")
+max_value = 5.0
+step = 1.0
+value = 5.0
+rounded = true
+show_percentage = false
+metadata/_edit_use_anchors_ = true
